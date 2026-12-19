@@ -43,7 +43,8 @@ fun findTasksInSubprojectsByName(name: String): List<TaskProvider<*>> {
 }
 
 fun createTaskReferencesInIncludedBuildsByName(name: String): List<TaskReference> {
-    return gradle.includedBuilds.map {
+    // The root build includes itself (see settings.gradle.kts), skip it to avoid circular task dependencies
+    return gradle.includedBuilds.filter { it.projectDir != rootDir }.map {
         it.task(name)
     }
 }

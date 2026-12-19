@@ -38,3 +38,6 @@ include("hyperkit-spring-support:web")
 includeBuild("hyperkit-examples/dto-generation-gradle-example")
 includeBuild("hyperkit-examples/entity-generation-example")
 includeBuild("hyperkit-examples/spring-boot-controller-example")
+
+// Make the modules in this build available to the examples
+includeBuild(".")

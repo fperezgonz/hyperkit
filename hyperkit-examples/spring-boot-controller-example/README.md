@@ -15,10 +15,10 @@ The project uses an embedded **HSQLDB** database, so no external database setup 
 
 ## How to Run the Project
 
-To start the Spring Boot application, run the following command from the project root:
+To start the Spring Boot application, run the following command from the root of the Hyperkit repository (the example uses the Hyperkit modules in the repository, so it cannot be built on its own):
 
 ```powershell
-./gradlew :bootRun
+./gradlew :spring-boot-controller-example:bootRun
 ```
 
 The server will start on `http://localhost:8080`.
