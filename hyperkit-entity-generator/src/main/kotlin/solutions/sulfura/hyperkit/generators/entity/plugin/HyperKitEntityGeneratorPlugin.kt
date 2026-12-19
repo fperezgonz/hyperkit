@@ -9,6 +9,7 @@ import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import solutions.sulfura.hyperkit.generators.entity.database.DatabaseConnectionManager
 import solutions.sulfura.hyperkit.generators.entity.database.DatabaseMetadataCollector
 import solutions.sulfura.hyperkit.generators.entity.generator.EntityFileGenerator
@@ -45,6 +46,7 @@ interface HyperKitEntityGeneratorExtension {
 /**
  * Task for generating entity classes from database metadata.
  */
+@DisableCachingByDefault(because = "Depends on the state of an external database")
 abstract class GenerateEntitiesTask : DefaultTask() {
 
     @get:Input
