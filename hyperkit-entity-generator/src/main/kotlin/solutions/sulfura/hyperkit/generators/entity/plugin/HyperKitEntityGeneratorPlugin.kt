@@ -175,7 +175,7 @@ class HyperKitEntityGeneratorPlugin : Plugin<Project> {
             )
             databaseDriver.set(project.findProperty("hyperkit.entityGenerator.databaseDriver")?.toString() ?: extension.databaseDriver.get())
             outputPath.set(project.findProperty("hyperkit.entityGenerator.outputPath")?.toString() ?: extension.outputPath.get())
-            basePackage.set(project.findProperty("hyperkit.entityGenerator.tableNamePattern")?.toString() ?: extension.basePackage.get())
+            basePackage.set(project.findProperty("hyperkit.entityGenerator.basePackage")?.toString() ?: extension.basePackage.get())
             templatePath.set(resolvedTemplatePath ?: extension.templatePath.get())
             tableNamePattern.set(
                 project.findProperty("hyperkit.entityGenerator.tableNamePattern")?.toString() ?: extension.tableNamePattern.get()
