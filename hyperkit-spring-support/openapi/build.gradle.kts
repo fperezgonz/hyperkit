@@ -133,13 +133,13 @@ jreleaser {
 }
 
 // Configuration used to set up mockito instrumentation to support running the tests using Gradle with JDK 21+ (https://javadoc.io/static/org.mockito/mockito-core/5.14.2/org/mockito/Mockito.html#0.3)
-val mockitoAgent: Configuration by configurations.creating {
+val mockitoAgent = configurations.create("mockitoAgent") {
     isTransitive = false
 }
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.boot:spring-boot-dependencies:4.0.3")
+        mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.0")
     }
 }
 
@@ -149,7 +149,7 @@ dependencies {
     implementation(project(":hyperkit-utils:serialization:jackson2"))
     implementation(project(":hyperkit-spring-support:web"))
     api("org.springframework.boot:spring-boot-starter-web")
-    api("org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.16")
+    api("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
     compileOnly("org.jspecify:jspecify:1.0.0")
     testImplementation("org.hsqldb:hsqldb:2.7.1")
     testImplementation("org.springframework.boot:spring-boot-starter-test")

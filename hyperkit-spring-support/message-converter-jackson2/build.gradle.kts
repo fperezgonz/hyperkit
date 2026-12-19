@@ -133,13 +133,13 @@ jreleaser {
 }
 
 // Configuration used to set up mockito instrumentation to support running the tests using Gradle with JDK 21+ (https://javadoc.io/static/org.mockito/mockito-core/5.14.2/org/mockito/Mockito.html#0.3)
-val mockitoAgent: Configuration by configurations.creating {
+val mockitoAgent = configurations.create("mockitoAgent") {
     isTransitive = false
 }
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.boot:spring-boot-dependencies:4.0.4")
+        mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.0")
     }
 }
 

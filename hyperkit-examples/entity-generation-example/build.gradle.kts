@@ -20,7 +20,7 @@ val dbUrl = "jdbc:hsqldb:file:${layout.buildDirectory.get().asFile}/hsqldb/examp
 val dbUser = "usr"
 val dbPassword = "pass"
 
-val liquibaseRuntime by configurations.creating
+val liquibaseRuntime = configurations.create("liquibaseRuntime")
 
 dependencies {
     liquibaseRuntime("org.liquibase:liquibase-core:4.25.1")

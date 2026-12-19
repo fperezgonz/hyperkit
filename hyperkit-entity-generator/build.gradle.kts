@@ -1,8 +1,8 @@
 plugins {
     `kotlin-dsl`
-    kotlin("plugin.spring") version "2.2.21"
-    kotlin("plugin.serialization") version "2.2.21"
-    id("org.springframework.boot") version "3.4.6"
+    kotlin("plugin.spring") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management")
     id("com.gradle.plugin-publish")
 }
@@ -68,15 +68,15 @@ tasks.named<Jar>("jar") {
 }
 
 // Configuration used to set up mockito instrumentation to support running the tests using Gradle with JDK 21+ (https://javadoc.io/static/org.mockito/mockito-core/5.14.2/org/mockito/Mockito.html#0.3)
-val mockitoAgent: Configuration by configurations.creating {
+val mockitoAgent = configurations.create("mockitoAgent") {
     isTransitive = false
 }
 
 dependencies {
     // Spring Boot
-    implementation("org.springframework.boot:spring-boot-starter:3.4.6")
-    implementation("org.springframework.boot:spring-boot-starter-jdbc:3.4.6")
-    implementation("org.springframework.boot:spring-boot-configuration-processor:3.4.6")
+    implementation("org.springframework.boot:spring-boot-starter:4.2.0")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc:4.2.0")
+    implementation("org.springframework.boot:spring-boot-configuration-processor:4.2.0")
 
     // JPA
     implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")

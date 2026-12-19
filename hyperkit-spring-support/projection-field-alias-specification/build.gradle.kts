@@ -18,7 +18,7 @@ repositories {
 
 dependencyManagement {
     imports {
-        mavenBom("org.springframework.boot:spring-boot-dependencies:4.0.4")
+        mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.0")
     }
 }
 

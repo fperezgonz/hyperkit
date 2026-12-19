@@ -1,11 +1,11 @@
 package solutions.sulfura.hyperkit.utils.spring.openapi;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.swagger.v3.core.converter.AnnotatedType;
 import io.swagger.v3.core.converter.ModelConverter;
 import io.swagger.v3.core.converter.ModelConverterContext;
 import io.swagger.v3.oas.models.media.Schema;
 import solutions.sulfura.hyperkit.dtos.ValueWrapper;
+import tools.jackson.databind.JavaType;
 
 import java.util.Iterator;
 

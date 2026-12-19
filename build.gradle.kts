@@ -3,7 +3,7 @@ import publishPlugins
 plugins {
     id("org.jreleaser") version "1.22.0" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
-    kotlin("jvm") version "2.2.21" apply false
+    kotlin("jvm") version "2.4.21" apply false
     id("com.gradle.plugin-publish") version "2.0.0" apply false
 }
 
@@ -13,7 +13,7 @@ repositories {
 
 allprojects {
     group = "solutions.sulfura"
-    version = "7.0.0-SNAPSHOT"
+    version = "7.1.0-SNAPSHOT"
 }
 
 subprojects {
@@ -48,19 +48,19 @@ fun createTaskReferencesInIncludedBuildsByName(name: String): List<TaskReference
     }
 }
 
-val runSubprojectPublishTasks by tasks.registering {
+val runSubprojectPublishTasks = tasks.register("runSubprojectPublishTasks") {
     group = "publishing"
     dependsOn()
     dependsOn(findTasksInSubprojectsByName("publish"))
 }
 
-val jreleaserFullRelease by tasks.registering {
+val jreleaserFullRelease = tasks.register("jreleaserFullRelease") {
     group = "publishing"
     mustRunAfter(runSubprojectPublishTasks)
     dependsOn(findTasksInSubprojectsByName("jreleaserFullRelease"))
 }
 
-val publishPlugins by tasks.registering {
+val publishPlugins = tasks.register("publishPlugins") {
     group = "publishing"
 
     mustRunAfter(runSubprojectPublishTasks)
@@ -69,7 +69,7 @@ val publishPlugins by tasks.registering {
 
     if (isSnapshotVersion) {
         logger.info("Snapshot version $version, skipping plugin publishing")
-        return@registering
+        return@register
     }
 
     dependsOn(findTasksInSubprojectsByName("publishPlugins"))
@@ -79,7 +79,7 @@ val publishPlugins by tasks.registering {
 
 tasks.findByPath(":hyperkit-dto-generator/maven-plugin:deploy")?.mustRunAfter(jreleaserFullRelease)
 
-val publish by tasks.registering {
+val publish = tasks.register("publish") {
     group = "publishing"
     dependsOn(
         runSubprojectPublishTasks,
@@ -89,14 +89,14 @@ val publish by tasks.registering {
     )
 }
 
-val publishMavenPublicationToMavenLocal by tasks.registering {
+val publishMavenPublicationToMavenLocal = tasks.register("publishMavenPublicationToMavenLocal") {
     group = "publishing"
     dependsOn(findTasksInSubprojectsByName("publishMavenPublicationToMavenLocal"))
 }
 
 // Tasks to run "dto-generation-maven-example" tasks
 
-val cleanDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
+val cleanDtoGenerationMavenExample = tasks.register<MavenExec>("cleanDtoGenerationMavenExample") {
     group = "build"
     dependsOn(":hyperkit-dto-generator:maven-plugin:generatePomFromTemplate")
     workingDir = project.file("hyperkit-examples/dto-generation-maven-example")
@@ -104,7 +104,7 @@ val cleanDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
     args("-Dhyperkit.version=$version")
 }
 
-val compileDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
+val compileDtoGenerationMavenExample = tasks.register<MavenExec>("compileDtoGenerationMavenExample") {
     group = "build"
     workingDir = project.file("hyperkit-examples/dto-generation-maven-example")
     mavenGoal = "compile"
@@ -112,7 +112,7 @@ val compileDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
     dependsOn(":hyperkit-dto-generator:maven-plugin:install")
 }
 
-val testDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
+val testDtoGenerationMavenExample = tasks.register<MavenExec>("testDtoGenerationMavenExample") {
     group = "verification"
     workingDir = project.file("hyperkit-examples/dto-generation-maven-example")
     mavenGoal = "test"
@@ -120,21 +120,21 @@ val testDtoGenerationMavenExample by tasks.registering(MavenExec::class) {
     dependsOn(compileDtoGenerationMavenExample)
 }
 
-val clean by tasks.registering(DefaultTask::class) {
+val clean = tasks.register<DefaultTask>("clean") {
     group = "build"
     dependsOn(createTaskReferencesInIncludedBuildsByName(":clean"))
     dependsOn(findTasksInSubprojectsByName("clean"))
     dependsOn(cleanDtoGenerationMavenExample)
 }
 
-val test by tasks.registering(Test::class) {
+val test = tasks.register<Test>("test") {
     group = "verification"
     dependsOn(createTaskReferencesInIncludedBuildsByName(":test"))
     dependsOn(findTasksInSubprojectsByName("test"))
     dependsOn(testDtoGenerationMavenExample)
 }
 
-val check by tasks.registering(Test::class) {
+val check = tasks.register<Test>("check") {
     group = "verification"
     dependsOn(createTaskReferencesInIncludedBuildsByName(":check"))
     dependsOn(findTasksInSubprojectsByName("check"))

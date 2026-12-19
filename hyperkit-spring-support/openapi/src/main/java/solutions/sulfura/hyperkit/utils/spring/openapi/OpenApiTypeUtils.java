@@ -1,8 +1,8 @@
 package solutions.sulfura.hyperkit.utils.spring.openapi;
 
-import com.fasterxml.jackson.databind.JavaType;
 import io.swagger.v3.core.converter.AnnotatedType;
 import io.swagger.v3.core.util.Json;
+import tools.jackson.databind.JavaType;
 
 import java.util.function.Function;
 
